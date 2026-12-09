@@ -54,6 +54,8 @@
     keybase-gui
   ];
 
+  services.printing.enable = true; # CUPS
+
   hardware.bluetooth.enable = true;
   services.upower.enable = true; # hosts/myVictus tunes its battery thresholds
 
