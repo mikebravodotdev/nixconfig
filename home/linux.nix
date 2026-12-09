@@ -1,7 +1,7 @@
 # home/linux.nix
-# Linux-only (NixOS on bigGuy) bits: desktop integration, fonts, and GUI apps
-# — the Linux counterpart to ../darwin/homebrew.nix. The Hyprland desktop
-# itself (compositor, Quickshell, terminals, theming) is ./desktop.nix.
+# Linux-only (NixOS) bits: fonts and GUI apps, the Linux counterpart to
+# ../darwin/homebrew.nix. The desktop itself (GNOME) is system-level, in
+# ../hosts/desktop-common.nix.
 
 { config, pkgs, lib, ... }:
 
@@ -11,9 +11,11 @@
   config = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     # Fonts (on macOS these come from Homebrew casks)
     fonts.fontconfig.enable = true;
+    # Hack Nerd Font as the default monospace font for every app of this user.
+    xdg.configFile."fontconfig/fonts.conf".source = ../dotfiles/linux/fontconfig/fonts.conf;
 
     # Flatpak: for GUI apps with no nixpkgs package and no squashfs AppImage.
-    # hosts/bigGuy's services.flatpak.enable provides the portal units,
+    # hosts/desktop-common.nix's services.flatpak.enable provides the portal units,
     # D-Bus activation and the flatpak binary itself.
     services.flatpak = {
       enable = true;
@@ -25,7 +27,7 @@
         # appimageTools can't extract (squashfs only).
         "com.vysp3r.ProtonPlus"
 
-        # Lutris. Steam itself is native (programs.steam in hosts/bigGuy).
+        # Lutris. Steam itself is native (programs.steam in hosts/desktop-common.nix).
         "net.lutris.Lutris"
       ];
     };
@@ -49,8 +51,7 @@
       pkgs.dart
 
       # GUI apps with no official AppImage. (Apps that do ship one are
-      # pinned in ./appimages; Chromium is a system package in hosts/bigGuy
-      # since it's the default browser the keybinds launch.)
+      # pinned in ./appimages.)
       # Browsers
       pkgs.firefox
       pkgs.firefox-devedition
@@ -79,8 +80,8 @@
     ];
 
     # Not managed here:
-    # - 1Password, Keybase, Steam, Chromium: system-level installs in
-    #   hosts/bigGuy/default.nix (browser integration, polkit, FUSE, udev
+    # - 1Password, Keybase, Steam: system-level installs in
+    #   hosts/desktop-common.nix (browser integration, polkit, FUSE, udev
     #   rules need that layer, not home-manager).
     # - No Linux build at all: UTM, CodeRunner, Rectangle, Alfred, AppCleaner,
     #   BetterDisplay, DaisyDisk, Office, Acrobat Reader, Google Drive,

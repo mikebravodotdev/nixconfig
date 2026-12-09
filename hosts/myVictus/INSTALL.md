@@ -34,8 +34,7 @@ Notes:
   add `--option experimental-features "nix-command flakes"`.
 - If the build complains that `git` is missing, rerun it inside
   `nix-shell -p git`.
-- The first build is slow: it downloads a lot and pulls the pinned Omarchy
-  source (~210 MB).
+- The first build is slow: it downloads a lot (GNOME, Steam and the rest).
 
 The sections below explain each step.
 
@@ -91,21 +90,14 @@ Put that value in `system.stateVersion` in `hosts/myVictus/default.nix`.
 sudo nixos-rebuild switch --flake .#myVictus
 ```
 
-The first build also fetches the pinned Omarchy source (~210 MB). Reboot
-afterwards, then log in through ReGreet and pick "Hyprland (uwsm)".
+Reboot afterwards and log in through GDM (GNOME).
 
-## 6. Pin the compositor to the iGPU (optional, saves battery)
+## 6. Using the discrete GPU
 
-```sh
-ls -l /dev/dri/by-path/
-```
-
-Find the card for the Radeon 680M (`lspci | grep -i vga` shows which PCI
-address is which). Uncomment `AQ_DRM_DEVICES` in `hosts/myVictus/default.nix`,
-fill in that address, and rebuild with the command from step 5.
-
-Run something on the discrete GPU with `DRI_PRIME=1 <app>`; for Steam use
-`DRI_PRIME=1 %command%` as the launch option.
+GNOME renders on the Radeon 680M and leaves the RX 6550M asleep. Right-click an
+app in the launcher and choose "Launch using Discrete Graphics Card", or run
+`DRI_PRIME=1 <app>` from a terminal. For Steam use `DRI_PRIME=1 %command%` as
+the game's launch option.
 
 ## 7. Commit
 

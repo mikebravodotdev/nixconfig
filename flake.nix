@@ -16,23 +16,14 @@
     # package and no squashfs AppImage (e.g. ProtonPlus, which only ships a
     # DwarFS-packed AppImage that nixpkgs' appimageTools can't extract).
     nix-flatpak.url = "github:gmodena/nix-flatpak";
-    # Omarchy's theme palettes and wallpapers (MIT), used by the Linux desktop's
-    # theme switcher (home/desktop.nix). Not a flake; pinned to the commit the
-    # themes were taken from so they don't shift under us. Only the Linux
-    # desktop module reads it, so evaluating the macOS configurations never
-    # fetches it (locking does, once).
-    omarchy = {
-      url = "github:omacom/omarchy/a69b19f64efa78143155f2f46c85e7e05a09e05f";
-      flake = false;
-    };
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nixvim, cliamp, nix-flatpak, omarchy }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nixvim, cliamp, nix-flatpak }:
   let
     username = "mikebravo";
 
     # Passed to every home-manager module, on both platforms.
-    homeSpecialArgs = { inherit nixvim cliamp username omarchy; };
+    homeSpecialArgs = { inherit nixvim cliamp username; };
 
     # macOS: nix-darwin owns the system layer (defaults, Homebrew, Touch ID)
     # and runs home-manager as a module for everything user-level.

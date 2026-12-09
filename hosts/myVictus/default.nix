@@ -19,13 +19,9 @@
   # for apps that ask for it:
   #   DRI_PRIME=1 <app>        run one app on the dGPU
   #   Steam: set a game's launch options to `DRI_PRIME=1 %command%`
-  # To keep the compositor itself on the iGPU (saves battery, avoids the dGPU
-  # waking for the desktop), find the iGPU's stable path after install:
-  #   ls -l /dev/dri/by-path/        (the card at PCI 0000:XX:00.0 that is the 680M)
-  # and then uncomment, substituting the by-path name (colons escaped as \:):
-  #
-  # environment.sessionVariables.AQ_DRM_DEVICES =
-  #   "/dev/dri/by-path/pci-0000\\:XX\\:00.0-card";
+  # GNOME renders on the iGPU by default; the dGPU stays asleep unless asked.
+  # Right-click an app in the launcher for "Launch using Discrete Graphics
+  # Card" (needs switcheroo-control, which the GNOME module enables).
 
   # --- Laptop power behavior ------------------------------------------------
   # power-profiles-daemon comes from amd-common.nix; upower from desktop-common.

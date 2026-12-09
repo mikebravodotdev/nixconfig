@@ -161,23 +161,6 @@
         "type": "github"
       }
     },
-    "omarchy": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793610656,
-        "narHash": "sha256-jI3SKbO9+3AXrHBZpI1WidcRu1V2CQ+2j5jr2RKWTpo=",
-        "owner": "omacom",
-        "repo": "omarchy",
-        "rev": "a69b19f64efa78143155f2f46c85e7e05a09e05f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "omacom",
-        "repo": "omarchy",
-        "rev": "a69b19f64efa78143155f2f46c85e7e05a09e05f",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "cliamp": "cliamp",
@@ -185,8 +168,7 @@
         "nix-darwin": "nix-darwin",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_3",
-        "nixvim": "nixvim",
-        "omarchy": "omarchy"
+        "nixvim": "nixvim"
       }
     },
     "systems": {

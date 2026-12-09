@@ -9,5 +9,8 @@
   imports = [ ../desktop-common.nix ./hardware-configuration.nix ];
 
   networking.hostName = "bigGuy";
+  # Set this to what the installer wrote into /etc/nixos/configuration.nix
+  # (`grep stateVersion /etc/nixos/configuration.nix`). Not the same thing as
+  # the NixOS release you track; leave it alone once the machine is installed.
   system.stateVersion = "26.05";
 }
