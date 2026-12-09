@@ -37,6 +37,9 @@ in
       theme = "CanadianShield";
       font-family = "Hack Nerd Font";
       quit-after-last-window-closed = false;
+      # GTK/libadwaita only: color the titlebar from the terminal theme
+      # (true black) instead of GNOME's default headerbar color. No-op on macOS.
+      window-theme = "ghostty";
       cursor-style = "underline";
       cursor-style-blink = true;
       # Shell integration otherwise forces a bar cursor at the prompt
