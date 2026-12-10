@@ -56,7 +56,7 @@
       # "wezterm"
       "zed"
       "coderunner"
-      "cursor"
+      "grok-build-app"
 
       # Productivity
       # "audacity"
