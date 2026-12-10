@@ -68,6 +68,10 @@ nix.settings = {
 # Flakes settings
   nix.settings.experimental-features = "nix-command flakes";
 
+# Let our user's nix client pass substituters/keys to the daemon (silences
+# "ignoring substitute ... not signed" warnings during flake evaluation)
+  nix.settings.trusted-users = [ username ];  # root is included by nix-darwin's default
+
 # Keep the store from growing unbounded (matters on a 512GB laptop)
 nix.gc = {
   automatic = true;
