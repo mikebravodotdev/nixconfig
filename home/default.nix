@@ -2,7 +2,7 @@
 # home-manager configuration, shared by macOS (via nix-darwin) and Linux
 # (standalone). Platform-specific bits are gated on pkgs.stdenv.
 
-{ pkgs, nixvim, username, ... }:
+{ pkgs, lib, nixvim, username, ... }:
 
 let
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
@@ -44,6 +44,11 @@ in
       cursor-style-blink = true;
       # Shell integration otherwise forces a bar cursor at the prompt
       shell-integration-features = "no-cursor";
+    } // lib.optionalAttrs (!isDarwin) {
+      # On KDE, Ghostty defaults to KWin's server-side titlebar, which
+      # ignores window-theme. Draw the GTK headerbar instead so it takes the
+      # terminal theme's colors.
+      window-decoration = "client";
     };
     # home-manager's default systemd unit uses Type=notify-reload, and every
     # `home-manager switch` that touches this config fires its
