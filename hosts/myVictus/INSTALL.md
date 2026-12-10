@@ -34,7 +34,7 @@ Notes:
   add `--option experimental-features "nix-command flakes"`.
 - If the build complains that `git` is missing, rerun it inside
   `nix-shell -p git`.
-- The first build is slow: it downloads a lot (GNOME, Steam and the rest).
+- The first build is slow: it downloads a lot (Plasma, Steam and the rest).
 
 The sections below explain each step.
 
@@ -90,12 +90,12 @@ Put that value in `system.stateVersion` in `hosts/myVictus/default.nix`.
 sudo nixos-rebuild switch --flake .#myVictus
 ```
 
-Reboot afterwards and log in through GDM (GNOME).
+Reboot afterwards and log in through SDDM (Plasma).
 
 ## 6. Using the discrete GPU
 
-GNOME renders on the Radeon 680M and leaves the RX 6550M asleep. Right-click an
-app in the launcher and choose "Launch using Discrete Graphics Card", or run
+Plasma renders on the Radeon 680M and leaves the RX 6550M asleep. Right-click an
+app in the launcher and choose "Run using Discrete Graphics Processing Unit", or run
 `DRI_PRIME=1 <app>` from a terminal. For Steam use `DRI_PRIME=1 %command%` as
 the game's launch option.
 

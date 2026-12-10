@@ -19,9 +19,10 @@
   # for apps that ask for it:
   #   DRI_PRIME=1 <app>        run one app on the dGPU
   #   Steam: set a game's launch options to `DRI_PRIME=1 %command%`
-  # GNOME renders on the iGPU by default; the dGPU stays asleep unless asked.
-  # Right-click an app in the launcher for "Launch using Discrete Graphics
-  # Card" (needs switcheroo-control, which the GNOME module enables).
+  # Plasma renders on the iGPU by default; the dGPU stays asleep unless asked.
+  # Right-click an app in the launcher for "Run using Discrete Graphics Processing
+  # Unit" (needs switcheroo-control, enabled right below).
+  services.switcherooControl.enable = true;
 
   # --- Laptop power behavior ------------------------------------------------
   # power-profiles-daemon comes from amd-common.nix; upower from desktop-common.

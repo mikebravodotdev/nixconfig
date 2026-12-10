@@ -1,6 +1,6 @@
 # home/linux.nix
 # Linux-only (NixOS) bits: fonts and GUI apps, the Linux counterpart to
-# ../darwin/homebrew.nix. The desktop itself (GNOME) is system-level, in
+# ../darwin/homebrew.nix. The desktop itself (KDE Plasma) is system-level, in
 # ../hosts/desktop-common.nix.
 
 { config, pkgs, lib, ... }:
