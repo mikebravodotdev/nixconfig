@@ -68,6 +68,14 @@ nix.settings = {
 # Flakes settings
   nix.settings.experimental-features = "nix-command flakes";
 
+# Keep the store from growing unbounded (matters on a 512GB laptop)
+nix.gc = {
+  automatic = true;
+  interval = { Weekday = 0; Hour = 3; Minute = 0; };
+  options = "--delete-older-than 14d";
+};
+nix.optimise.automatic = true;
+
 # Machine name, passed in per host by the flake's mkDarwinSystem (matches the
 # darwinConfigurations entry, so `darwin-rebuild switch --flake .#<name>`
 # never renames a Mac).

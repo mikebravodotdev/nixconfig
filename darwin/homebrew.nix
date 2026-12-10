@@ -1,7 +1,7 @@
 # darwin/homebrew.nix
 # macOS-only. Linux equivalents of these casks live in ../home/linux.nix
 # (nixpkgs) and ../home/appimages where a Linux build exists.
-{ lib, username, hostname, ... }:
+{ lib, username, hostname, profile, ... }:
 
 {
   homebrew = {
@@ -13,58 +13,36 @@
 
     # Formulas (command-line applications)
     brews = [
-      "dart-sdk"
       "brew-gem"
+    ] ++ lib.optionals (profile == "full") [
+      "dart-sdk"
     ];
 
     # Casks (GUI Applications, Fonts, etc.)
     casks = [
       # Browsers
       "google-chrome"
-      "google-chrome@dev"
-      "librewolf"
-      "firefox@developer-edition"
       "firefox"
-      "brave-browser"
-      "microsoft-edge"
-      "ungoogled-chromium"
       "helium-browser"
 
       # Communication
       "discord"
-      "keybase"
-      "element"
-      "jami"
-      "jitsi-meet"
-      "session"
       "signal"
-      "signal@beta"
       "slack"
-      "telegram"
-      "twist"
 
       # Development & Terminals
       # "balenaetcher"
       "ghostty"
       # "iterm2"
       # "lapce"
-      "lm-studio"
-      "ollama-app"
-      "podman-desktop"
-      "utm"
       "visual-studio-code"
       # "wezterm"
       "zed"
       "coderunner"
-      "grok-build-app"
 
       # Productivity
       # "audacity"
-      "screenflow"
-      "audacity@3"
-      "libreoffice"
       "logseq"
-      "obs"
       "obsidian"
       "vlc"
       "rectangle"
@@ -90,8 +68,6 @@
 
       # AI
       "google-gemini"
-      "grok-bot"
-      "grok-build"
       "claude"
       "claude-code"
       "perplexity"
@@ -117,7 +93,40 @@
       "font-hack"
       "font-hack-nerd-font"
     ]
-    # Gaming: Atlas only
+    # Heavy / redundant apps: skipped on the lean (16GB / 512GB) laptop profile
+    ++ lib.optionals (profile == "full") [
+      # Browsers
+      "google-chrome@dev"
+      "librewolf"
+      "firefox@developer-edition"
+      "brave-browser"
+      "microsoft-edge"
+      "ungoogled-chromium"
+      # Communication
+      "keybase"
+      "element"
+      "jami"
+      "jitsi-meet"
+      "session"
+      "signal@beta"
+      "telegram"
+      "twist"
+      # Local models, VMs, containers
+      "lm-studio"
+      "ollama-app"
+      "podman-desktop"
+      "utm"
+      # Media production
+      "screenflow"
+      "audacity@3"
+      "obs"
+      "libreoffice"
+      # AI (extra)
+      "grok-build-app"
+      "grok-build"
+      "grok-bot"
+    ]
+    # Gaming: Hermes only
     ++ lib.optionals (hostname == "Hermes") [
       "steam"
       "battle-net"

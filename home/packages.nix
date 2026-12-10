@@ -2,7 +2,7 @@
 # CLI packages for both platforms. Installed per-user via home-manager
 # (on macOS they land in /etc/profiles/per-user/<user>/bin).
 
-{ pkgs, lib, cliamp, ... }:
+{ pkgs, lib, cliamp, profile, ... }:
 
 {
   home.packages = [
@@ -10,11 +10,9 @@
     pkgs.gh
     pkgs.curl
     pkgs.wget
-    pkgs.fish
     pkgs.nodejs
     pkgs.starship
     pkgs.eza
-    pkgs.powershell
 
     pkgs.nano
     pkgs.python3
@@ -30,6 +28,11 @@
 
     # cliamp terminal music player (flake input) + optional runtime deps
     cliamp.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ]
+  # Heavy / rarely-used on the lean laptop profile
+  ++ lib.optionals (profile == "full") [
+    pkgs.fish
+    pkgs.powershell
     pkgs.ffmpeg
     pkgs.yt-dlp
   ]

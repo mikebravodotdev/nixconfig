@@ -5,7 +5,7 @@
 # modern statusline/bufferline, formatting-on-save), reproduced through Nix
 # so `darwin-rebuild switch` / `home-manager switch` fully provisions it, no separate git clone step.
 
-{ pkgs, ... }:
+{ pkgs, lib, profile, ... }:
 
 {
   programs.nixvim = {
@@ -80,13 +80,17 @@
       lsp = {
         enable = true;
         servers = {
+          # Always on
           lua_ls.enable = true;
           nixd.enable = true;
-          gopls.enable = true;
+          bashls.enable = true;
           ts_ls.enable = true;
+        } // lib.optionalAttrs (profile == "full") {
+          # Heavier language servers: full profile only (lean laptop gets
+          # these per-project via devShells if needed)
+          gopls.enable = true;
           pyright.enable = true;
           ruby_lsp.enable = true;
-          bashls.enable = true;
           rust_analyzer = {
             enable = true;
             # cargo/rustc come from the project's devShell

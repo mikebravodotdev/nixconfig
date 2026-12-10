@@ -31,8 +31,10 @@
     # per entry below and used by darwin/configuration.nix. Add per-host
     # modules to a given entry if/when a machine needs to diverge (e.g. a
     # trimmed Homebrew cask list).
-    mkDarwinSystem = { hostname, system ? "aarch64-darwin" }: nix-darwin.lib.darwinSystem {
-      specialArgs = { inherit (inputs) self; inherit username hostname; };
+    # `profile` is "full" (big-disk/RAM desktop) or "lean" (portable laptop);
+    # it gates heavy casks, packages and LSPs.
+    mkDarwinSystem = { hostname, profile ? "full", system ? "aarch64-darwin" }: nix-darwin.lib.darwinSystem {
+      specialArgs = { inherit (inputs) self; inherit username hostname profile; };
 
       modules = [
         { nixpkgs.hostPlatform = system; }
@@ -47,7 +49,7 @@
           home-manager.useUserPackages = true;
           # Move aside any pre-existing ~/.bashrc etc. instead of refusing to activate.
           home-manager.backupFileExtension = "hm-backup";
-          home-manager.extraSpecialArgs = homeSpecialArgs;
+          home-manager.extraSpecialArgs = homeSpecialArgs // { inherit profile; };
           # home/linux.nix sets services.flatpak, so the option must exist here too.
           home-manager.sharedModules = [ nix-flatpak.homeManagerModules.nix-flatpak ];
           home-manager.users.${username} = import ./home;
@@ -68,7 +70,7 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.backupFileExtension = "hm-backup";
-          home-manager.extraSpecialArgs = homeSpecialArgs;
+          home-manager.extraSpecialArgs = homeSpecialArgs // { profile = "full"; };
           home-manager.sharedModules = [ nix-flatpak.homeManagerModules.nix-flatpak ];
           home-manager.users.${username} = import ./home;
         }
@@ -77,8 +79,8 @@
   in
   {
     darwinConfigurations = {
-      "Hermes" = mkDarwinSystem { hostname = "Hermes"; };
-      "Atlas" = mkDarwinSystem { hostname = "Atlas"; };
+      "Hermes" = mkDarwinSystem { hostname = "Hermes"; profile = "full"; };
+      "Athena" = mkDarwinSystem { hostname = "Athena"; profile = "lean"; };
     };
 
     nixosConfigurations = {
