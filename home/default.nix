@@ -26,6 +26,15 @@ in
 
   home.sessionPath = [ "$HOME/.local/bin" ];
 
+  # Also installs git itself (so it's not listed in ./packages.nix).
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "Mike Bravo";
+      email = "mike@mikebravo.dev";
+    };
+  };
+
   # On macOS, Ghostty itself is installed via the Homebrew cask (see
   # ../darwin/homebrew.nix) and the font via the "font-hack-nerd-font" cask;
   # home-manager only manages its config (~/.config/ghostty/config).

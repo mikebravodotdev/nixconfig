@@ -6,7 +6,6 @@
 
 {
   home.packages = [
-    pkgs.git
     pkgs.gh
     pkgs.curl
     pkgs.wget
